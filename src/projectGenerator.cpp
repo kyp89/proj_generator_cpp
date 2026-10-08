@@ -161,6 +161,9 @@ namespace ProjectGenerator {
             if(argv[i] == ProjectGenerator::PROJECT_USE_HTTP) {
                 projectParams.useHttp = argv[i+1] == ProjectGenerator::PROJECT_USE_HTTP_VAL;
             }
+            if(argv[i] == ProjectGenerator::PROJECT_USE_ZIP) {
+                projectParams.useZip = argv[i+1] == ProjectGenerator::PROJECT_USE_ZIP_VAL;
+            }
             if(argv[i] == ProjectGenerator::PROJECT_TYPE) {
                 projectParams.type = argv[i+1] == ProjectGenerator::PROJECT_TYPE_LIB_VAL
                     ? ProjectType::Library
@@ -193,6 +196,7 @@ Options:
   --useRAYLIB yes           Add raylib
   --useJSON yes             Add nlohmann/json (JSON)
   --useHTTP yes             Add cpr (HTTP/HTTPS requests)
+  --useZIP yes              Add kuba--/zip (ZIP compression/extraction)
   --overwrite yes           Remove and regenerate the project if it already exists
   --help, -h                Show this help
 
@@ -213,7 +217,7 @@ Example:
             }
         };
         //Add fetch_Content
-        if(projectParams.useSdl || projectParams.useRayLib || projectParams.useJson || projectParams.useHttp) {
+        if(projectParams.useSdl || projectParams.useRayLib || projectParams.useJson || projectParams.useHttp || projectParams.useZip) {
             params[std::string(CmakeParamsKeys::FETCH_CONTENT)] = std::string(CmakeParamsCommonValue::FETCH_CONTENT);
         } else {
             params[std::string(CmakeParamsKeys::FETCH_CONTENT)] = "";
@@ -266,6 +270,13 @@ Example:
         } else {
             params[std::string(CmakeParamsKeys::HTTP_FETCH)] = "";
             params[std::string(CmakeParamsKeys::HTTP_TARGET_LINK)] = "";
+        }
+        if(projectParams.useZip) {
+            params[std::string(CmakeParamsKeys::ZIP_FETCH)] = getFileContent((templatesDir / ZIPTemplateFiles::ZIP_FETCH).string());
+            params[std::string(CmakeParamsKeys::ZIP_TARGET_LINK)] = getTemplateContent((templatesDir / ZIPTemplateFiles::ZIP_TARGET_LINK).string(), linkParams);
+        } else {
+            params[std::string(CmakeParamsKeys::ZIP_FETCH)] = "";
+            params[std::string(CmakeParamsKeys::ZIP_TARGET_LINK)] = "";
         }
         replaceInFile(cmakeListsFileDest.string(), params);
     }

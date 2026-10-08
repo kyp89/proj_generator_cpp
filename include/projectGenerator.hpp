@@ -21,6 +21,8 @@ namespace ProjectGenerator {
     inline  constexpr std::string_view PROJECT_USE_JSON_VAL = "yes";
     inline  constexpr std::string_view PROJECT_USE_HTTP = "--useHTTP";
     inline  constexpr std::string_view PROJECT_USE_HTTP_VAL = "yes";
+    inline  constexpr std::string_view PROJECT_USE_ZIP = "--useZIP";
+    inline  constexpr std::string_view PROJECT_USE_ZIP_VAL = "yes";
     inline  constexpr std::string_view PROJECT_TYPE = "--projectType";
     inline  constexpr std::string_view PROJECT_TYPE_LIB_VAL = "lib";
     inline  constexpr std::string_view PROJECT_TYPE_APP_VAL = "app";
@@ -40,6 +42,8 @@ namespace ProjectGenerator {
         constexpr std::string_view JSON_TARGET_LINK = "#{{JSON_TARGET_LINK}}";
         constexpr std::string_view HTTP_FETCH = "#{{HTTP_FETCH}}";
         constexpr std::string_view HTTP_TARGET_LINK = "#{{HTTP_TARGET_LINK}}";
+        constexpr std::string_view ZIP_FETCH = "#{{ZIP_FETCH}}";
+        constexpr std::string_view ZIP_TARGET_LINK = "#{{ZIP_TARGET_LINK}}";
         constexpr std::string_view LIBRARY_TARGET = "#{{LIBRARY_TARGET}}";
         constexpr std::string_view LIBRARY_LINK = "#{{LIBRARY_LINK}}";
     }
@@ -71,6 +75,11 @@ namespace ProjectGenerator {
         inline  constexpr std::string_view HTTP_TARGET_LINK = "HTTP/http-link.template.txt";
     }
 
+    namespace ZIPTemplateFiles {
+        inline  constexpr std::string_view ZIP_FETCH = "ZIP/zip-fetch.template.txt";
+        inline  constexpr std::string_view ZIP_TARGET_LINK = "ZIP/zip-link.template.txt";
+    }
+
     namespace LIBTemplateFiles {
         inline  constexpr std::string_view LIBRARY_TARGET = "LIB/lib-target.template.txt";
         inline  constexpr std::string_view LIBRARY_LINK = "LIB/lib-link.template.txt";
@@ -100,6 +109,7 @@ namespace ProjectGenerator {
         bool useRayLib = false;
         bool useJson = false;
         bool useHttp = false;
+        bool useZip = false;
         ProjectType type = ProjectType::App;
         bool overwrite = false;
     };

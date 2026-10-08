@@ -14,6 +14,7 @@ endif()
 #{{RAYLIB_FETCH}}
 #{{JSON_FETCH}}
 #{{HTTP_FETCH}}
+#{{ZIP_FETCH}}
 
 #{{LIBRARY_TARGET}}
 
@@ -27,6 +28,7 @@ add_executable({{PROJECT_NAME}}
 #{{RAYLIB_TARGET_LINK}}
 #{{JSON_TARGET_LINK}}
 #{{HTTP_TARGET_LINK}}
+#{{ZIP_TARGET_LINK}}
 
 # Konsola (MinGW / Windows)
 if(MINGW)

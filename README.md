@@ -3,7 +3,7 @@
 A command-line tool that creates a ready-to-build CMake-based C++ project skeleton:
 directory structure, `CMakeLists.txt`, VS Code configuration (`launch.json`, `tasks.json`),
 `.gitignore` and a sample `main.cpp`. Optionally it adds dependencies
-(SDL3, raylib, JSON, HTTP) that are downloaded automatically via `FetchContent`.
+(SDL3, raylib, JSON, HTTP, ZIP) that are downloaded automatically via `FetchContent`.
 
 ## Requirements
 
@@ -50,6 +50,7 @@ Running without arguments, or with `--help` / `-h`, prints the list of options.
 | `--useRAYLIB yes` | Add raylib | – |
 | `--useJSON yes` | Add nlohmann/json | – |
 | `--useHTTP yes` | Add cpr (HTTP/HTTPS requests) | – |
+| `--useZIP yes` | Add kuba--/zip (ZIP compression/extraction) | – |
 | `--overwrite yes` | Remove the existing project folder and generate it again | – |
 | `--help`, `-h` | Show help | – |
 
@@ -110,7 +111,7 @@ Dependencies are linked to it as `PRIVATE`.
 - A `<name>Lib` library built from `src/<name>.cpp`, with `include/` as a public include directory.
 - Sample `include/<name>.hpp` and `src/<name>.cpp` files with a `helloFromLibrary()` function.
 - A `<name>` test executable (from `tests/main.cpp`) that links the library.
-- Dependencies (SDL, raylib, JSON, HTTP) are linked to the library as `PUBLIC`,
+- Dependencies (SDL, raylib, JSON, HTTP, ZIP) are linked to the library as `PUBLIC`,
   so the test executable and any other consumer of the library get them automatically.
 
 ## Available dependencies
@@ -121,6 +122,7 @@ Dependencies are linked to it as `PRIVATE`.
 | `--useRAYLIB` | [raylib](https://github.com/raysan5/raylib) | 5.5 | `raylib` | `<raylib.h>` |
 | `--useJSON` | [nlohmann/json](https://github.com/nlohmann/json) | 3.12.0 | `nlohmann_json::nlohmann_json` | `<nlohmann/json.hpp>` |
 | `--useHTTP` | [cpr](https://github.com/libcpr/cpr) | 1.11.2 | `cpr::cpr` | `<cpr/cpr.h>` |
+| `--useZIP` | [kuba--/zip](https://github.com/kuba--/zip) | 0.3.9 | `zip::zip` | `<zip.h>` |
 
 Notes:
 
@@ -131,6 +133,8 @@ Notes:
 - **cpr** builds libcurl from source, so the first configure and build take a few minutes.
   The libraries are built statically (`BUILD_SHARED_LIBS OFF`), and HTTPS works through Windows
   SChannel, so there is no need to install OpenSSL.
+- **kuba--/zip** is a small C library built on top of miniz, so it needs no zlib. It is compiled
+  as a static library together with the project.
 
 JSON + HTTP example:
 
@@ -143,6 +147,29 @@ if (r.status_code == 200) {
     nlohmann::json j = nlohmann::json::parse(r.text);
     std::cout << j["slideshow"]["title"] << std::endl;
 }
+```
+
+ZIP example (create an archive, then extract it):
+
+```cpp
+#include <zip.h>
+#include <cstring>
+#include <filesystem>
+
+// Compress (compression level 0-9, mode 'w' = write, 'a' = append, 'r' = read)
+struct zip_t* zip = zip_open("archive.zip", ZIP_DEFAULT_COMPRESSION_LEVEL, 'w');
+zip_entry_open(zip, "hello.txt");
+const char* text = "Hello from zip!";
+zip_entry_write(zip, text, strlen(text));
+zip_entry_close(zip);
+zip_entry_open(zip, "data/config.json");
+zip_entry_fwrite(zip, "config.json");   // add an existing file from disk
+zip_entry_close(zip);
+zip_close(zip);
+
+// Extract the whole archive (the target directory must already exist)
+std::filesystem::create_directories("output");
+zip_extract("archive.zip", "output", nullptr, nullptr);
 ```
 
 ## How templates work
@@ -164,7 +191,8 @@ templates/
 ├── SDL/      # fetch, link, DLL copy, sample main.cpp
 ├── RAYLIB/   # fetch, link, sample main.cpp
 ├── JSON/     # fetch, link
-└── HTTP/     # fetch, link
+├── HTTP/     # fetch, link
+└── ZIP/      # fetch, link
 ```
 
 ### Adding a new library
