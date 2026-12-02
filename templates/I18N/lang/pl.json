@@ -1,0 +1,14 @@
+{
+    "language": {
+        "name": "Polski"
+    },
+    "hello": "Cześć, {project}!",
+    "hint": {
+        "switch_language": "Naciśnij L, aby zmienić język (aktualny: {language})"
+    },
+    "menu": {
+        "start": "Rozpocznij grę",
+        "options": "Opcje",
+        "quit": "Wyjście"
+    }
+}

@@ -1,0 +1,28 @@
+//@@INCLUDES
+#include "Translations.hpp"
+
+#include <algorithm>
+#include <string>
+#include <vector>
+//@@INIT
+    // --- Tłumaczenia: assets/lang/<kod>.json ---
+    i18n::Translator& lang = i18n::get();
+    lang.setDirectory("assets/lang");
+    lang.setLanguage("en");
+
+    const std::vector<std::string> languages = lang.getAvailableLanguages();
+    size_t languageIndex = std::find(languages.begin(), languages.end(), lang.getLanguage()) - languages.begin();
+
+    // Czcionka ze wszystkimi znakami używanymi w tłumaczeniach (domyślna czcionka raylib nie ma np. "ąęł")
+    std::vector<int> codepoints = lang.collectCodepoints();
+    Font font = LoadFontEx("assets/fonts/FiraSans-Regular.ttf", 32, codepoints.data(), static_cast<int>(codepoints.size()));
+//@@UPDATE
+        if (IsKeyPressed(KEY_L) && !languages.empty()) {
+            languageIndex = (languageIndex + 1) % languages.size();
+            lang.setLanguage(languages[languageIndex]);
+        }
+//@@DRAW
+        DrawTextEx(font, lang.tr("hello", {{"project", "{{PROJECT_NAME}}"}}).c_str(), {40, 40}, 32, 1, DARKGRAY);
+        DrawTextEx(font, lang.tr("hint.switch_language", {{"language", lang.tr("language.name")}}).c_str(), {40, 90}, 20, 1, GRAY);
+//@@SHUTDOWN
+    UnloadFont(font);

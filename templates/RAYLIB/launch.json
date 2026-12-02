@@ -1,0 +1,55 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug (Windows)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/{{PROJECT_NAME}}.exe",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}",
+      "environment": [],
+      "externalConsole": true,
+      "MIMode": "gdb",
+      "miDebuggerPath": "gdb",
+      "preLaunchTask": "Build and Configure"
+    },
+    {
+      "name": "Release (Windows)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build-release/{{PROJECT_NAME}}.exe",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}/build-release",
+      "environment": [],
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "gdb",
+      "preLaunchTask": "Build and Configure Release (Windows)"
+    },
+    {
+      "name": "Release (Linux)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build-linux/{{PROJECT_NAME}}",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}/build-linux",
+      "environment": [],
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "miDebuggerPath": "gdb",
+      "preLaunchTask": "Build and Configure Release (Linux)"
+    },
+    {
+      "name": "Release (Web)",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:8080/{{PROJECT_NAME}}.html",
+      "webRoot": "${workspaceFolder}/build-web",
+      "preLaunchTask": "Serve Web"
+    }
+  ]
+}

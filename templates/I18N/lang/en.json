@@ -1,0 +1,14 @@
+{
+    "language": {
+        "name": "English"
+    },
+    "hello": "Hello, {project}!",
+    "hint": {
+        "switch_language": "Press L to change the language (current: {language})"
+    },
+    "menu": {
+        "start": "Start game",
+        "options": "Options",
+        "quit": "Quit"
+    }
+}

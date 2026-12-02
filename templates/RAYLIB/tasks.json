@@ -1,0 +1,197 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build and Configure",
+            "dependsOn": [
+                "CMake Configure",
+                "CMake Build"
+            ],
+            "dependsOrder": "sequence"
+        },
+        {
+            "label": "CMake Configure",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "-B", "build",
+                "-G", "MinGW Makefiles",
+                "-DCMAKE_BUILD_TYPE=Debug"
+            ]
+        },
+        {
+            "label": "CMake Build",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build", "build",
+                "--config", "Debug"
+            ]
+        },
+        {
+            "label": "Build and Configure Release (Windows)",
+            "dependsOn": [
+                "CMake Configure Release (Windows)",
+                "CMake Build Release (Windows)"
+            ],
+            "dependsOrder": "sequence"
+        },
+        {
+            "label": "CMake Configure Release (Windows)",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "-B", "build-release",
+                "-G", "MinGW Makefiles",
+                "-DCMAKE_BUILD_TYPE=Release"
+            ]
+        },
+        {
+            "label": "CMake Build Release (Windows)",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build", "build-release",
+                "--config", "Release"
+            ]
+        },
+        {
+            "label": "Build and Configure Release (Linux)",
+            "dependsOn": [
+                "CMake Configure Release (Linux)",
+                "CMake Build Release (Linux)"
+            ],
+            "dependsOrder": "sequence"
+        },
+        {
+            "label": "CMake Configure Release (Linux)",
+            "detail": "Na Linuksie natywnie, na Windows przez WSL",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "-B", "build-linux",
+                "-DCMAKE_BUILD_TYPE=Release"
+            ],
+            "windows": {
+                "command": "wsl",
+                "args": [
+                    "cmake",
+                    "-B", "build-linux",
+                    "-DCMAKE_BUILD_TYPE=Release"
+                ]
+            }
+        },
+        {
+            "label": "CMake Build Release (Linux)",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build", "build-linux",
+                "--config", "Release",
+                "--parallel"
+            ],
+            "windows": {
+                "command": "wsl",
+                "args": [
+                    "cmake",
+                    "--build", "build-linux",
+                    "--config", "Release",
+                    "--parallel"
+                ]
+            }
+        },
+        {
+            "label": "Run Release (Linux via WSL)",
+            "detail": "Uruchamia build Linux z Windows przez WSLg",
+            "type": "shell",
+            "command": "wsl",
+            "args": [
+                "--cd", "build-linux",
+                "./{{PROJECT_NAME}}"
+            ],
+            "dependsOn": "Build and Configure Release (Linux)",
+            "problemMatcher": []
+        },
+        {
+            "label": "Build and Configure Release (Web)",
+            "dependsOn": [
+                "CMake Configure Release (Web)",
+                "CMake Build Release (Web)"
+            ],
+            "dependsOrder": "sequence"
+        },
+        {
+            "label": "CMake Configure Release (Web)",
+            "detail": "Windows: emsdk przez scripts\\emsdk.bat (zmienna EMSDK, domyślnie D:\\tools\\emsdk); Linux: emsdk_env.sh w PATH",
+            "type": "shell",
+            "command": "emcmake",
+            "args": [
+                "cmake",
+                "-B", "build-web",
+                "-DCMAKE_BUILD_TYPE=Release"
+            ],
+            "windows": {
+                "command": "cmd.exe",
+                "args": [
+                    "/d", "/c", "scripts\\emsdk.bat",
+                    "emcmake", "cmake",
+                    "-B", "build-web",
+                    "-G", "MinGW Makefiles",
+                    "-DCMAKE_BUILD_TYPE=Release"
+                ]
+            }
+        },
+        {
+            "label": "CMake Build Release (Web)",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build", "build-web",
+                "--config", "Release"
+            ],
+            "windows": {
+                "command": "cmd.exe",
+                "args": [
+                    "/d", "/c", "scripts\\emsdk.bat",
+                    "cmake",
+                    "--build", "build-web",
+                    "--config", "Release"
+                ]
+            }
+        },
+        {
+            "label": "Serve Web",
+            "detail": "Buduje wersję Web i serwuje build-web na http://localhost:8080",
+            "type": "shell",
+            "command": "emrun",
+            "args": [
+                "--no_browser",
+                "--port", "8080",
+                "build-web"
+            ],
+            "windows": {
+                "command": "cmd.exe",
+                "args": [
+                    "/d", "/c", "scripts\\emsdk.bat",
+                    "emrun",
+                    "--no_browser",
+                    "--port", "8080",
+                    "build-web"
+                ]
+            },
+            "dependsOn": "Build and Configure Release (Web)",
+            "isBackground": true,
+            "problemMatcher": {
+                "owner": "emrun",
+                "pattern": {
+                    "regexp": "^__never_matches__$"
+                },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "Web server root directory",
+                    "endsPattern": "Now listening at"
+                }
+            }
+        }
+    ]
+}

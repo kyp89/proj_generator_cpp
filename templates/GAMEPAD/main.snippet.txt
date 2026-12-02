@@ -1,0 +1,39 @@
+//@@INCLUDES
+#include "RayLibGamePadLib.hpp"
+//@@INIT
+    // --- Sterowanie: klawiatura + pad (Xbox / PlayStation - ten sam układ przycisków w raylib) ---
+    rgp::InputMap input;
+    input.bindKey("left", KEY_A).bindKey("left", KEY_LEFT)
+         .bindGamepadButton("left", GAMEPAD_BUTTON_LEFT_FACE_LEFT)
+         .bindGamepadAxis("left", GAMEPAD_AXIS_LEFT_X, rgp::AxisDir::Negative);
+    input.bindKey("right", KEY_D).bindKey("right", KEY_RIGHT)
+         .bindGamepadButton("right", GAMEPAD_BUTTON_LEFT_FACE_RIGHT)
+         .bindGamepadAxis("right", GAMEPAD_AXIS_LEFT_X, rgp::AxisDir::Positive);
+    input.bindKey("up", KEY_W).bindKey("up", KEY_UP)
+         .bindGamepadButton("up", GAMEPAD_BUTTON_LEFT_FACE_UP)
+         .bindGamepadAxis("up", GAMEPAD_AXIS_LEFT_Y, rgp::AxisDir::Negative);
+    input.bindKey("down", KEY_S).bindKey("down", KEY_DOWN)
+         .bindGamepadButton("down", GAMEPAD_BUTTON_LEFT_FACE_DOWN)
+         .bindGamepadAxis("down", GAMEPAD_AXIS_LEFT_Y, rgp::AxisDir::Positive);
+    // A (Xbox) / Cross (PlayStation)
+    input.bindKey("action", KEY_SPACE).bindGamepadButton("action", GAMEPAD_BUTTON_RIGHT_FACE_DOWN);
+
+    Vector2 player = { 400.0f, 400.0f };
+    Color playerColor = MAROON;
+//@@UPDATE
+        input.update();
+        const Vector2 move = input.getVector("left", "right", "up", "down");
+        player.x += move.x * 300.0f * GetFrameTime();
+        player.y += move.y * 300.0f * GetFrameTime();
+        if (input.isActionJustPressed("action")) {
+            playerColor = (playerColor.r == MAROON.r) ? DARKBLUE : MAROON;
+        }
+//@@DRAW
+        DrawCircleV(player, 20.0f, playerColor);
+        {
+            const char* padName = "none";
+            for (int pad = 0; pad < rgp::MAX_PADS; ++pad) {
+                if (IsGamepadAvailable(pad)) { padName = GetGamepadName(pad); break; }
+            }
+            DrawText(TextFormat("Gamepad: %s  |  move: WASD / stick / D-pad  |  action: Space / A / Cross", padName), 20, 570, 10, GRAY);
+        }

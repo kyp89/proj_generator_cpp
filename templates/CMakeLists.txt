@@ -16,6 +16,8 @@ endif()
 #{{HTTP_FETCH}}
 #{{ZIP_FETCH}}
 
+#{{I18N_TARGET}}
+#{{GAMEPAD_TARGET}}
 #{{LIBRARY_TARGET}}
 
 # --- Testy ---
@@ -29,10 +31,11 @@ add_executable({{PROJECT_NAME}}
 #{{JSON_TARGET_LINK}}
 #{{HTTP_TARGET_LINK}}
 #{{ZIP_TARGET_LINK}}
+#{{I18N_TARGET_LINK}}
+#{{GAMEPAD_TARGET_LINK}}
 
-# Konsola (MinGW / Windows)
-if(MINGW)
-    target_link_options({{PROJECT_NAME}} PRIVATE -mconsole)
-endif()
+#{{CONSOLE_OPTIONS}}
 
+#{{RAYLIB_PLATFORM}}
+#{{ASSETS_COPY}}
 #{{SDL_COPY_DLL}}

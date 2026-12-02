@@ -1,0 +1,2 @@
+//@@DRAW
+        DrawText("Hello raylib!", 300, 280, 20, BLACK);
